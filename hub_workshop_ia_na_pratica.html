@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA na Prática — Painel de Facilitação</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#F5F0E8;
+    --cream-dim:#EDE6D6;
+    --navy:#1B2A4A;
+    --navy-soft:#25375c;
+    --terracota:#C94F2C;
+    --terracota-soft:rgba(201,79,44,0.14);
+    --line-on-cream:rgba(27,42,74,0.14);
+    --line-on-navy:rgba(245,240,232,0.16);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Plus Jakarta Sans', sans-serif;
+    background:var(--cream);
+    color:var(--navy);
+    min-height:100vh;
+  }
+  button{font-family:inherit;}
+
+  /* ===== PAINEL (grid) ===== */
+  #painel{
+    max-width:1040px;
+    margin:0 auto;
+    padding:56px 28px 72px;
+  }
+  .masthead{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    margin-bottom:36px;
+    border-bottom:1px solid var(--line-on-cream);
+    padding-bottom:28px;
+  }
+  .masthead-eyebrow{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--terracota);
+    margin:0 0 10px;
+  }
+  .masthead h1{
+    font-size:clamp(28px,4vw,40px);
+    font-weight:800;
+    line-height:1.12;
+    margin:0;
+    max-width:640px;
+    letter-spacing:-0.01em;
+  }
+  .masthead-meta{
+    display:flex;
+    gap:18px;
+    flex-wrap:wrap;
+    font-size:14px;
+    font-weight:500;
+    color:var(--navy-soft);
+    text-align:right;
+  }
+  .masthead-meta span{white-space:nowrap;}
+
+  /* faixa de tempo — a linha do dia */
+  .timeline{
+    display:flex;
+    gap:4px;
+    margin-bottom:40px;
+  }
+  .timeline-seg{
+    height:8px;
+    border-radius:4px;
+    background:var(--line-on-cream);
+    cursor:pointer;
+    transition:background .15s ease, transform .15s ease;
+    position:relative;
+  }
+  .timeline-seg:hover{background:var(--terracota-soft);}
+  .timeline-seg.done{background:var(--terracota);}
+
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+  }
+  .card{
+    background:var(--cream-dim);
+    border:1px solid var(--line-on-cream);
+    border-radius:10px;
+    padding:20px 18px;
+    text-align:left;
+    cursor:pointer;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    min-height:150px;
+    transition:transform .16s ease, border-color .16s ease, background .16s ease, box-shadow .16s ease;
+  }
+  .card:hover, .card:focus-visible{
+    transform:translateY(-3px);
+    border-color:var(--terracota);
+    background:#fff;
+    box-shadow:0 10px 24px rgba(27,42,74,0.10);
+    outline:none;
+  }
+  .card-num{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.1em;
+    color:var(--terracota);
+    margin-bottom:10px;
+  }
+  .card-title{
+    font-size:16.5px;
+    font-weight:700;
+    line-height:1.32;
+    color:var(--navy);
+    margin-bottom:14px;
+  }
+  .card-time{
+    font-size:12.5px;
+    font-weight:600;
+    color:var(--navy-soft);
+    display:flex;
+    align-items:center;
+    gap:6px;
+  }
+  .card-time::before{
+    content:"";
+    width:6px;height:6px;border-radius:50%;
+    background:var(--terracota);
+    display:inline-block;
+  }
+
+  .painel-footer{
+    margin-top:40px;
+    font-size:13px;
+    color:var(--navy-soft);
+    text-align:center;
+  }
+
+  /* ===== TELA DE ETAPA (palco) ===== */
+  #stage{
+    position:fixed;
+    inset:0;
+    background:var(--navy);
+    color:var(--cream);
+    display:none;
+    flex-direction:column;
+    overflow-y:auto;
+  }
+  #stage.active{display:flex;}
+
+  .stage-bar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:22px 32px;
+    border-bottom:1px solid var(--line-on-navy);
+    flex-wrap:wrap;
+    gap:12px;
+  }
+  .btn-text{
+    background:none;
+    border:none;
+    color:var(--cream);
+    font-size:14px;
+    font-weight:600;
+    cursor:pointer;
+    padding:8px 4px;
+    opacity:0.85;
+    transition:opacity .15s ease;
+  }
+  .btn-text:hover{opacity:1;}
+  .btn-text:disabled{opacity:0.25;cursor:default;}
+
+  .stage-meta{
+    font-size:13px;
+    font-weight:600;
+    color:var(--cream);
+    opacity:0.7;
+    letter-spacing:0.02em;
+  }
+
+  .timer{
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .timer-display{
+    font-variant-numeric:tabular-nums;
+    font-size:15px;
+    font-weight:700;
+    min-width:52px;
+  }
+  .timer-display.warn{color:var(--terracota);}
+  .timer-btn{
+    background:var(--terracota);
+    border:none;
+    color:var(--cream);
+    font-size:13px;
+    font-weight:700;
+    padding:8px 16px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:opacity .15s ease;
+  }
+  .timer-btn:hover{opacity:0.88;}
+
+  .stage-body{
+    flex:1;
+    display:flex;
+    justify-content:center;
+    padding:48px 28px 40px;
+  }
+  .stage-content{
+    max-width:700px;
+    width:100%;
+  }
+  .stage-eyebrow{
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--terracota);
+    margin:0 0 12px;
+  }
+  .stage-title{
+    font-size:clamp(24px,3.6vw,32px);
+    font-weight:800;
+    line-height:1.2;
+    margin:0 0 8px;
+    letter-spacing:-0.01em;
+  }
+  .stage-objetivo{
+    font-size:15.5px;
+    color:var(--cream);
+    opacity:0.72;
+    margin:0 0 36px;
+    line-height:1.5;
+  }
+
+  .block{margin-bottom:24px;}
+  .block-p{
+    font-size:16.5px;
+    line-height:1.65;
+    margin:0;
+    opacity:0.94;
+  }
+  .block-quote{
+    border-left:3px solid var(--terracota);
+    padding:4px 0 4px 20px;
+    font-size:18px;
+    line-height:1.6;
+    font-weight:600;
+    font-style:normal;
+  }
+  .block-list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .block-list li{
+    font-size:16px;
+    line-height:1.5;
+    padding-left:22px;
+    position:relative;
+    opacity:0.94;
+  }
+  .block-list li::before{
+    content:"—";
+    position:absolute;
+    left:0;
+    color:var(--terracota);
+  }
+  .block-callout{
+    background:rgba(245,240,232,0.06);
+    border:1px solid var(--line-on-navy);
+    border-radius:10px;
+    padding:22px 24px;
+  }
+  .block-callout .cal-label{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--terracota);
+    margin:0 0 10px;
+  }
+  .block-callout .cal-text{
+    font-size:17px;
+    font-weight:600;
+    line-height:1.55;
+    margin:0;
+  }
+  .block-note{
+    font-size:13.5px;
+    line-height:1.55;
+    opacity:0.62;
+    margin:0 0 0;
+  }
+  .block-note .cal-label{
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--cream);
+    opacity:0.55;
+    margin:0 0 8px;
+    display:block;
+  }
+  .fw-list{
+    counter-reset:fw;
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .fw-list li{
+    counter-increment:fw;
+    font-size:16.5px;
+    font-weight:600;
+    padding-left:34px;
+    position:relative;
+  }
+  .fw-list li::before{
+    content:counter(fw);
+    position:absolute;
+    left:0; top:-1px;
+    width:22px;height:22px;
+    border-radius:50%;
+    background:var(--terracota);
+    color:var(--cream);
+    font-size:12px;
+    font-weight:800;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .stage-nav{
+    display:flex;
+    justify-content:space-between;
+    padding:24px 32px 36px;
+    border-top:1px solid var(--line-on-navy);
+    max-width:700px;
+    margin:0 auto;
+    width:100%;
+  }
+  .stage-nav button{
+    background:none;
+    border:1px solid var(--line-on-navy);
+    color:var(--cream);
+    font-size:13.5px;
+    font-weight:600;
+    padding:10px 18px;
+    border-radius:22px;
+    cursor:pointer;
+    transition:border-color .15s ease, opacity .15s ease;
+  }
+  .stage-nav button:hover:not(:disabled){border-color:var(--terracota);}
+  .stage-nav button:disabled{opacity:0.25;cursor:default;}
+
+  @media (max-width:760px){
+    .grid{grid-template-columns:repeat(2,1fr);}
+    .masthead{flex-direction:column;align-items:flex-start;}
+    .masthead-meta{text-align:left;}
+    .stage-bar{padding:18px 20px;}
+    .stage-body{padding:32px 20px 28px;}
+    .stage-nav{padding:20px 20px 28px;}
+  }
+  @media (max-width:480px){
+    .grid{grid-template-columns:1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+  }
+  :focus-visible{outline:2px solid var(--terracota);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<div id="painel">
+  <div class="masthead">
+    <div>
+      <p class="masthead-eyebrow">Guia de Facilitação</p>
+      <h1>IA na Prática: Transformando Problemas em Soluções</h1>
+    </div>
+    <div class="masthead-meta">
+      <span>50 minutos</span>
+      <span>Presencial</span>
+      <span>Equipe de Pessoas</span>
+    </div>
+  </div>
+
+  <div class="timeline" id="timeline"></div>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="painel-footer">Clique em uma etapa para abrir a tela de condução</p>
+</div>
+
+<div id="stage">
+  <div class="stage-bar">
+    <button class="btn-text" onclick="closeStage()">← Voltar ao painel</button>
+    <div style="display:flex;align-items:center;gap:20px;flex-wrap:wrap;">
+      <div class="timer">
+        <span class="timer-display" id="timerDisplay">00:00</span>
+        <button class="timer-btn" id="timerBtn" onclick="toggleTimer()">Iniciar</button>
+      </div>
+      <span class="stage-meta" id="stageMeta"></span>
+    </div>
+  </div>
+
+  <div class="stage-body">
+    <div class="stage-content">
+      <p class="stage-eyebrow" id="stageEyebrow"></p>
+      <h2 class="stage-title" id="stageTitle"></h2>
+      <p class="stage-objetivo" id="stageObjetivo"></p>
+      <div id="stageBlocks"></div>
+    </div>
+  </div>
+
+  <div class="stage-nav">
+    <button id="prevBtn" onclick="navStage(-1)">Etapa anterior</button>
+    <button id="nextBtn" onclick="navStage(1)">Próxima etapa</button>
+  </div>
+</div>
+
+<script>
+const stages = [
+  {
+    num:1, title:"Abertura e Combinados", min:5,
+    objetivo:"Criar um ambiente seguro para experimentação e despertar curiosidade.",
+    blocks:[
+      {type:"callout", label:"Pergunta-guia da experiência", text:"O que faz duas pessoas utilizando a mesma ferramenta chegarem a resultados tão diferentes?"},
+      {type:"list", items:[
+        "Não precisamos ser especialistas em IA",
+        "Vamos experimentar",
+        "Não existe resposta certa",
+        "A IA pode errar",
+        "O pensamento crítico continua sendo nosso"
+      ]},
+      {type:"p", text:"Transição: antes de começar, entenda como a IA já faz parte da rotina do grupo."}
+    ]
+  },
+  {
+    num:2, title:"Diagnóstico", min:5,
+    objetivo:"Conectar a experiência à realidade da equipe.",
+    blocks:[
+      {type:"quote", text:"Em qual atividade do trabalho vocês já utilizaram Inteligência Artificial?"},
+      {type:"note", label:"Condução", text:"Permita que algumas pessoas compartilhem. Não aprofunde — apenas escute."},
+      {type:"p", text:"Síntese: a maior parte dos exemplos costuma estar relacionada à criação ou revisão de textos. Hoje o grupo vai experimentar outro papel para a IA."},
+      {type:"p", text:"Transição: em vez de pedir que ela escreva algo por nós, vamos pedir que nos ajude a pensar."}
+    ]
+  },
+  {
+    num:3, title:"Mudança de Perspectiva", min:5,
+    objetivo:"Preparar o grupo para compreender que uma boa conversa começa antes da resposta.",
+    blocks:[
+      {type:"quote", text:"Imaginem que vocês precisam da ajuda de um colega muito experiente da área de Pessoas. Vocês fariam apenas a pergunta 'me dê uma solução', ou primeiro explicariam o contexto?"},
+      {type:"p", text:"Conexão: é exatamente isso que acontece com a IA. Quanto melhor ela compreender o contexto, maior a chance de entregar respostas úteis."},
+      {type:"p", text:"Transição: vamos colocar isso em prática."}
+    ]
+  },
+  {
+    num:4, title:"O Desafio", min:5,
+    objetivo:"Apresentar um problema real para ser explorado pelos grupos.",
+    blocks:[
+      {type:"callout", label:"O desafio", text:"A integração dos novos colaboradores acontece, mas ainda há espaço para torná-la mais clara, mais direcionada e mais acolhedora. Alguns colaboradores chegam com dúvidas e nem sempre sabem a quem recorrer. Os gestores ainda podem participar mais desse processo. Como fortalecer essa experiência para gerar benefícios tanto para quem chega quanto para a organização?"},
+      {type:"p", text:"Dinâmica: grupos pequenos, um computador por grupo, ChatGPT sem login. Não existe prompt ideal nem forma certa — o pedido é que cada grupo converse com a ferramenta como faria naturalmente, buscando construir uma proposta para o desafio."}
+    ]
+  },
+  {
+    num:5, title:"Experiência Prática", min:15,
+    objetivo:"Permitir que cada grupo explore livremente a IA.",
+    blocks:[
+      {type:"quote", text:"Vocês terão cerca de 15 minutos. Experimentem, façam perguntas, reformulem, peçam exemplos, discordem da IA, peçam novas alternativas. Construam uma conversa."},
+      {type:"note", label:"Notas do facilitador — durante a atividade", text:"Circule entre os grupos. Observe e escute, evitando ensinar. Se perguntarem 'está certo?', devolva com: 'o resultado está ajudando a resolver o desafio?' ou 'há alguma informação que a IA ainda não conhece?'"}
+    ]
+  },
+  {
+    num:6, title:"Compartilhamento", min:10,
+    objetivo:"Comparar experiências entre os grupos.",
+    blocks:[
+      {type:"p", text:"Peça que cada grupo compartilhe rapidamente o que construiu."},
+      {type:"list", items:[
+        "Como vocês começaram a conversa?",
+        "Em algum momento sentiram necessidade de mudar o prompt?",
+        "A IA fez perguntas?",
+        "Vocês forneceram mais contexto ao longo da conversa?",
+        "O resultado final ficou diferente do que imaginavam?"
+      ]},
+      {type:"callout", label:"Pergunta ao grupo inteiro", text:"O que vocês perceberam de diferente entre as experiências?"}
+    ]
+  },
+  {
+    num:7, title:"Construindo os Aprendizados", min:5,
+    objetivo:"Transformar a experiência em conhecimento.",
+    blocks:[
+      {type:"quote", text:"O que realmente influenciou a qualidade das respostas?"},
+      {type:"p", text:"Conclusão: praticamente todas as respostas estão relacionadas à forma como conduzimos a conversa. A ferramenta era exatamente a mesma — o que mudou foi a qualidade da interação."},
+      {type:"framework", label:"Framework da experiência", items:[
+        "Compreenda o problema",
+        "Explique o contexto",
+        "Converse com a IA",
+        "Explore alternativas",
+        "Analise criticamente",
+        "Construa a solução"
+      ]}
+    ]
+  },
+  {
+    num:8, title:"Encerramento", min:5,
+    objetivo:"Fechar a experiência com uma síntese e um compromisso individual.",
+    blocks:[
+      {type:"quote", text:"Depois dessa experiência, o que vocês fariam diferente na próxima vez que utilizarem IA?"},
+      {type:"p", text:"Hoje usamos um desafio da nossa própria área para experimentar uma nova forma de trabalhar com IA. Mais do que gerar respostas, ela pode ajudar a organizar ideias, levantar perguntas, explorar alternativas e apoiar decisões. O aprendizado principal não é sobre um prompt específico — é sobre a qualidade da conversa."},
+      {type:"callout", label:"Mensagem-chave", text:"A IA não substitui o conhecimento da equipe. Ela potencializa esse conhecimento quando sabemos fazer as perguntas certas, oferecer contexto e exercitar o pensamento crítico."}
+    ]
+  }
+];
+
+const totalMin = stages.reduce((s,x)=>s+x.min,0);
+let currentIndex = -1;
+let timerInterval = null;
+let timerSecondsLeft = 0;
+let timerRunning = false;
+
+function renderPainel(){
+  const grid = document.getElementById('grid');
+  const timeline = document.getElementById('timeline');
+  grid.innerHTML = '';
+  timeline.innerHTML = '';
+  stages.forEach((s, i)=>{
+    const card = document.createElement('button');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-num">ETAPA ${String(s.num).padStart(2,'0')}</div>
+      <div class="card-title">${s.title}</div>
+      <div class="card-time">${s.min} min</div>
+    `;
+    card.onclick = ()=>openStage(i);
+    grid.appendChild(card);
+
+    const seg = document.createElement('div');
+    seg.className = 'timeline-seg';
+    seg.style.flex = s.min;
+    seg.title = `Etapa ${s.num} · ${s.min} min`;
+    seg.onclick = ()=>openStage(i);
+    timeline.appendChild(seg);
+  });
+}
+
+function blockHTML(b){
+  if(b.type === 'p') return `<div class="block"><p class="block-p">${b.text}</p></div>`;
+  if(b.type === 'quote') return `<div class="block"><p class="block-quote">${b.text}</p></div>`;
+  if(b.type === 'list') return `<div class="block"><ul class="block-list">${b.items.map(i=>`<li>${i}</li>`).join('')}</ul></div>`;
+  if(b.type === 'callout') return `<div class="block block-callout"><p class="cal-label">${b.label}</p><p class="cal-text">${b.text}</p></div>`;
+  if(b.type === 'note') return `<div class="block block-note"><span class="cal-label">${b.label}</span>${b.text}</div>`;
+  if(b.type === 'framework') return `<div class="block block-callout"><p class="cal-label">${b.label}</p><ol class="fw-list">${b.items.map(i=>`<li>${i}</li>`).join('')}</ol></div>`;
+  return '';
+}
+
+function openStage(i){
+  currentIndex = i;
+  const s = stages[i];
+  document.getElementById('stageEyebrow').textContent = `Etapa ${String(s.num).padStart(2,'0')}`;
+  document.getElementById('stageTitle').textContent = s.title;
+  document.getElementById('stageObjetivo').textContent = s.objetivo;
+  document.getElementById('stageBlocks').innerHTML = s.blocks.map(blockHTML).join('');
+  document.getElementById('stageMeta').textContent = `Etapa ${s.num} de ${stages.length} · ${s.min} min · ${totalMin} min no total`;
+  document.getElementById('prevBtn').disabled = i === 0;
+  document.getElementById('nextBtn').disabled = i === stages.length - 1;
+
+  resetTimer(s.min);
+  document.getElementById('stage').classList.add('active');
+  document.getElementById('stage').scrollTop = 0;
+  markTimelineDone(i);
+}
+
+function markTimelineDone(i){
+  document.querySelectorAll('.timeline-seg').forEach((seg, idx)=>{
+    seg.classList.toggle('done', idx <= i);
+  });
+}
+
+function closeStage(){
+  document.getElementById('stage').classList.remove('active');
+  pauseTimer();
+}
+
+function navStage(dir){
+  const next = currentIndex + dir;
+  if(next >= 0 && next < stages.length) openStage(next);
+}
+
+function resetTimer(min){
+  pauseTimer();
+  timerSecondsLeft = min * 60;
+  updateTimerDisplay();
+  document.getElementById('timerBtn').textContent = 'Iniciar';
+}
+
+function updateTimerDisplay(){
+  const m = Math.floor(timerSecondsLeft/60).toString().padStart(2,'0');
+  const s = (timerSecondsLeft%60).toString().padStart(2,'0');
+  const el = document.getElementById('timerDisplay');
+  el.textContent = `${m}:${s}`;
+  el.classList.toggle('warn', timerSecondsLeft <= 60);
+}
+
+function toggleTimer(){
+  if(timerRunning){
+    pauseTimer();
+  } else {
+    timerRunning = true;
+    document.getElementById('timerBtn').textContent = 'Pausar';
+    timerInterval = setInterval(()=>{
+      if(timerSecondsLeft > 0){
+        timerSecondsLeft--;
+        updateTimerDisplay();
+      } else {
+        pauseTimer();
+      }
+    }, 1000);
+  }
+}
+
+function pauseTimer(){
+  timerRunning = false;
+  clearInterval(timerInterval);
+  const btn = document.getElementById('timerBtn');
+  if(btn) btn.textContent = 'Iniciar';
+}
+
+document.addEventListener('keydown', (e)=>{
+  if(!document.getElementById('stage').classList.contains('active')) return;
+  if(e.key === 'Escape') closeStage();
+  if(e.key === 'ArrowRight') navStage(1);
+  if(e.key === 'ArrowLeft') navStage(-1);
+});
+
+renderPainel();
+</script>
+
+</body>
+</html>
