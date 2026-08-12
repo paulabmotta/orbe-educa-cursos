@@ -455,27 +455,21 @@ const stages = [
         "Não existe resposta certa",
         "A IA pode errar",
         "O pensamento crítico continua sendo nosso"
-      ]},
-      {type:"p", text:"Transição: antes de começar, entenda como a IA já faz parte da rotina do grupo."}
+      ]}
     ]
   },
   {
     num:2, title:"Diagnóstico", min:5,
     objetivo:"Conectar a experiência à realidade da equipe.",
     blocks:[
-      {type:"quote", text:"Em qual atividade do trabalho vocês já utilizaram Inteligência Artificial?"},
-      {type:"note", label:"Condução", text:"Permita que algumas pessoas compartilhem. Não aprofunde — apenas escute."},
-      {type:"p", text:"Síntese: a maior parte dos exemplos costuma estar relacionada à criação ou revisão de textos. Hoje o grupo vai experimentar outro papel para a IA."},
-      {type:"p", text:"Transição: em vez de pedir que ela escreva algo por nós, vamos pedir que nos ajude a pensar."}
+      {type:"callout", label:"Pergunta para o grupo", text:"Em qual atividade do trabalho vocês já utilizaram Inteligência Artificial?"}
     ]
   },
   {
     num:3, title:"Mudança de Perspectiva", min:5,
     objetivo:"Preparar o grupo para compreender que uma boa conversa começa antes da resposta.",
     blocks:[
-      {type:"quote", text:"Imaginem que vocês precisam da ajuda de um colega muito experiente da área de Pessoas. Vocês fariam apenas a pergunta 'me dê uma solução', ou primeiro explicariam o contexto?"},
-      {type:"p", text:"Conexão: é exatamente isso que acontece com a IA. Quanto melhor ela compreender o contexto, maior a chance de entregar respostas úteis."},
-      {type:"p", text:"Transição: vamos colocar isso em prática."}
+      {type:"callout", label:"Pergunta para reflexão", text:"Imaginem que vocês precisam da ajuda de um colega muito experiente da área de Pessoas. Vocês fariam apenas a pergunta 'me dê uma solução', ou primeiro explicariam o contexto?"}
     ]
   },
   {
@@ -483,22 +477,25 @@ const stages = [
     objetivo:"Apresentar um problema real para ser explorado pelos grupos.",
     blocks:[
       {type:"callout", label:"O desafio", text:"A integração dos novos colaboradores acontece, mas ainda há espaço para torná-la mais clara, mais direcionada e mais acolhedora. Alguns colaboradores chegam com dúvidas e nem sempre sabem a quem recorrer. Os gestores ainda podem participar mais desse processo. Como fortalecer essa experiência para gerar benefícios tanto para quem chega quanto para a organização?"},
-      {type:"p", text:"Dinâmica: grupos pequenos, um computador por grupo, ChatGPT sem login. Não existe prompt ideal nem forma certa — o pedido é que cada grupo converse com a ferramenta como faria naturalmente, buscando construir uma proposta para o desafio."}
+      {type:"list", items:[
+        "Grupos pequenos, um computador por grupo",
+        "ChatGPT aberto sem login",
+        "Não existe prompt ideal — conversem naturalmente",
+        "Objetivo: construir uma proposta para o desafio"
+      ]}
     ]
   },
   {
     num:5, title:"Experiência Prática", min:15,
     objetivo:"Permitir que cada grupo explore livremente a IA.",
     blocks:[
-      {type:"quote", text:"Vocês terão cerca de 15 minutos. Experimentem, façam perguntas, reformulem, peçam exemplos, discordem da IA, peçam novas alternativas. Construam uma conversa."},
-      {type:"note", label:"Notas do facilitador — durante a atividade", text:"Circule entre os grupos. Observe e escute, evitando ensinar. Se perguntarem 'está certo?', devolva com: 'o resultado está ajudando a resolver o desafio?' ou 'há alguma informação que a IA ainda não conhece?'"}
+      {type:"callout", label:"Orientação da atividade", text:"Vocês têm 15 minutos. Experimentem, façam perguntas, reformulem, peçam exemplos, discordem da IA, peçam novas alternativas. Construam uma conversa."}
     ]
   },
   {
     num:6, title:"Compartilhamento", min:10,
     objetivo:"Comparar experiências entre os grupos.",
     blocks:[
-      {type:"p", text:"Peça que cada grupo compartilhe rapidamente o que construiu."},
       {type:"list", items:[
         "Como vocês começaram a conversa?",
         "Em algum momento sentiram necessidade de mudar o prompt?",
@@ -513,8 +510,7 @@ const stages = [
     num:7, title:"Construindo os Aprendizados", min:5,
     objetivo:"Transformar a experiência em conhecimento.",
     blocks:[
-      {type:"quote", text:"O que realmente influenciou a qualidade das respostas?"},
-      {type:"p", text:"Conclusão: praticamente todas as respostas estão relacionadas à forma como conduzimos a conversa. A ferramenta era exatamente a mesma — o que mudou foi a qualidade da interação."},
+      {type:"callout", label:"Pergunta para o grupo", text:"O que realmente influenciou a qualidade das respostas?"},
       {type:"framework", label:"Framework da experiência", items:[
         "Compreenda o problema",
         "Explique o contexto",
@@ -529,8 +525,7 @@ const stages = [
     num:8, title:"Encerramento", min:5,
     objetivo:"Fechar a experiência com uma síntese e um compromisso individual.",
     blocks:[
-      {type:"quote", text:"Depois dessa experiência, o que vocês fariam diferente na próxima vez que utilizarem IA?"},
-      {type:"p", text:"Hoje usamos um desafio da nossa própria área para experimentar uma nova forma de trabalhar com IA. Mais do que gerar respostas, ela pode ajudar a organizar ideias, levantar perguntas, explorar alternativas e apoiar decisões. O aprendizado principal não é sobre um prompt específico — é sobre a qualidade da conversa."},
+      {type:"callout", label:"Pergunta de encerramento", text:"Depois dessa experiência, o que vocês fariam diferente na próxima vez que utilizarem IA?"},
       {type:"callout", label:"Mensagem-chave", text:"A IA não substitui o conhecimento da equipe. Ela potencializa esse conhecimento quando sabemos fazer as perguntas certas, oferecer contexto e exercitar o pensamento crítico."}
     ]
   }
