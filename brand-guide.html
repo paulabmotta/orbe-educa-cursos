@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbe Educação — Brand Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1f2e;
+    --ink-soft: #3a4055;
+    --ink-muted: #7a7f96;
+    --bg: #f5f2eb;
+    --bg-card: #edeae2;
+    --accent: #c84b2f;
+    --accent-light: #f0ddd8;
+    --white: #fdfcfa;
+    --border: rgba(26,31,46,0.12);
+    --font-display: 'Plus Jakarta Sans', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  /* ── LAYOUT ── */
+  .page { max-width: 960px; margin: 0 auto; padding: 4rem 2rem 6rem; }
+
+  /* ── HEADER ── */
+  .brand-header {
+    background: var(--ink); border-radius: 24px;
+    padding: 3.5rem; margin-bottom: 4rem;
+    position: relative; overflow: hidden;
+  }
+  .brand-header::before {
+    content: ''; position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: var(--accent);
+  }
+  .brand-header-label {
+    font-size: 0.7rem; text-transform: uppercase;
+    letter-spacing: 0.12em; color: rgba(255,255,255,0.35);
+    margin-bottom: 1.25rem;
+  }
+  .brand-logo-display {
+    font-family: var(--font-display);
+    font-size: 4rem; font-weight: 800;
+    letter-spacing: -0.03em; color: var(--white);
+    line-height: 1;
+  }
+  .brand-logo-display span { color: var(--accent); }
+  .brand-header-desc {
+    font-size: 0.95rem; color: rgba(255,255,255,0.45);
+    margin-top: 1.25rem; max-width: 480px; line-height: 1.7;
+  }
+  .brand-header-version {
+    position: absolute; bottom: 2rem; right: 2.5rem;
+    font-size: 0.7rem; color: rgba(255,255,255,0.2);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+
+  /* ── SECTION ── */
+  .section { margin-bottom: 4rem; }
+  .section-label {
+    font-size: 0.68rem; font-weight: 600;
+    text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--accent); margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: var(--font-display);
+    font-size: 1.6rem; font-weight: 800;
+    letter-spacing: -0.02em; color: var(--ink);
+    margin-bottom: 0.5rem;
+  }
+  .section-desc {
+    font-size: 0.9rem; color: var(--ink-muted);
+    max-width: 560px; line-height: 1.7;
+    margin-bottom: 2rem;
+  }
+  .divider {
+    height: 1px; background: var(--border);
+    margin-bottom: 2rem;
+  }
+
+  /* ── CORES ── */
+  .colors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+  .color-card {
+    border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .color-swatch { height: 100px; }
+  .color-info { padding: 1rem; background: var(--white); }
+  .color-name {
+    font-family: var(--font-display);
+    font-size: 0.875rem; font-weight: 700;
+    color: var(--ink); margin-bottom: 0.3rem;
+  }
+  .color-hex {
+    font-size: 0.8rem; color: var(--ink-muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .color-role {
+    font-size: 0.75rem; color: var(--ink-muted);
+    margin-top: 0.25rem; line-height: 1.4;
+  }
+
+  /* ── TIPOGRAFIA ── */
+  .type-block { margin-bottom: 2rem; padding: 2rem; background: var(--white); border-radius: 16px; border: 1px solid var(--border); }
+  .type-meta { font-size: 0.75rem; color: var(--ink-muted); margin-bottom: 1rem; display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .type-meta span { display: flex; align-items: center; gap: 0.35rem; }
+  .type-meta strong { color: var(--ink-soft); }
+  .type-sample-display {
+    font-family: var(--font-display);
+    font-size: 2.5rem; font-weight: 800;
+    letter-spacing: -0.025em; color: var(--ink);
+    line-height: 1.15; margin-bottom: 0.5rem;
+  }
+  .type-sample-body {
+    font-family: var(--font-body);
+    font-size: 1rem; color: var(--ink-soft);
+    line-height: 1.7; max-width: 520px;
+  }
+  .type-weights { display: flex; flex-direction: column; gap: 0.5rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+  .type-weight-row { display: flex; align-items: baseline; gap: 1rem; }
+  .type-weight-label { font-size: 0.7rem; color: var(--ink-muted); min-width: 80px; }
+  .type-hierarchy { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+  .type-hier-row { display: flex; align-items: baseline; gap: 1rem; }
+  .type-hier-label { font-size: 0.7rem; color: var(--ink-muted); min-width: 80px; }
+
+  /* ── LOGOTIPO ── */
+  .logo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .logo-card {
+    border-radius: 16px; padding: 2.5rem 2rem;
+    border: 1px solid var(--border);
+    display: flex; flex-direction: column;
+    align-items: flex-start; gap: 1.25rem;
+  }
+  .logo-card-label { font-size: 0.7rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .logo-mark {
+    font-family: var(--font-display);
+    font-weight: 800; letter-spacing: -0.03em;
+  }
+
+  /* ── BOTÕES ── */
+  .buttons-row { display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; margin-bottom: 1.5rem; }
+  .btn-spec { font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.5rem; }
+
+  .btn-primary {
+    background: var(--accent); color: var(--white);
+    padding: 0.8rem 1.75rem; border-radius: 100px;
+    font-size: 0.875rem; font-weight: 600;
+    text-decoration: none; border: none; cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .btn-secondary {
+    background: transparent; color: var(--ink);
+    padding: 0.8rem 1.75rem; border-radius: 100px;
+    font-size: 0.875rem; font-weight: 500;
+    text-decoration: none; border: 1px solid var(--border);
+    font-family: var(--font-body);
+  }
+  .btn-dark {
+    background: var(--ink); color: var(--white);
+    padding: 0.8rem 1.75rem; border-radius: 100px;
+    font-size: 0.875rem; font-weight: 500;
+    text-decoration: none; border: none; cursor: pointer;
+    font-family: var(--font-body);
+  }
+  .btn-ghost {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.85);
+    padding: 0.8rem 1.75rem; border-radius: 100px;
+    font-size: 0.875rem; font-weight: 500;
+    text-decoration: none; font-family: var(--font-body);
+  }
+  .btn-demo-dark {
+    background: var(--ink); border-radius: 16px;
+    padding: 1.5rem 2rem; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;
+  }
+
+  /* ── VOZ ── */
+  .voice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .voice-card { border-radius: 16px; padding: 1.5rem; border: 1px solid var(--border); background: var(--white); }
+  .voice-card.do { border-left: 3px solid #22a06b; }
+  .voice-card.dont { border-left: 3px solid #e34935; }
+  .voice-card-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.75rem; }
+  .voice-card.do .voice-card-label { color: #22a06b; }
+  .voice-card.dont .voice-card-label { color: #e34935; }
+  .voice-item { font-size: 0.875rem; color: var(--ink-soft); padding: 0.5rem 0; border-bottom: 1px solid var(--border); line-height: 1.5; }
+  .voice-item:last-child { border-bottom: none; }
+
+  /* ── BADGES ── */
+  .badges-row { display: flex; gap: 0.75rem; flex-wrap: wrap; align-items: center; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    font-size: 0.7rem; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.06em; padding: 0.3rem 0.75rem; border-radius: 100px;
+  }
+  .badge-accent { background: var(--accent-light); color: var(--accent); }
+  .badge-dark { background: rgba(200,75,47,0.2); color: #f0a090; }
+  .badge-live::before {
+    content: ''; width: 5px; height: 5px;
+    background: currentColor; border-radius: 50%;
+  }
+
+  /* ── ESPAÇAMENTO ── */
+  .spacing-row { display: flex; gap: 1rem; align-items: flex-end; flex-wrap: wrap; }
+  .spacing-item { display: flex; flex-direction: column; align-items: center; gap: 0.5rem; }
+  .spacing-bar { background: var(--accent); border-radius: 4px; width: 40px; }
+  .spacing-label { font-size: 0.7rem; color: var(--ink-muted); text-align: center; }
+  .spacing-value { font-size: 0.75rem; font-weight: 600; color: var(--ink-soft); }
+
+  /* ── FOOTER ── */
+  .brand-footer {
+    text-align: center; padding-top: 3rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.8rem; color: var(--ink-muted);
+  }
+  .brand-footer strong { font-family: var(--font-display); color: var(--ink); }
+
+  @media (max-width: 600px) {
+    .page { padding: 2rem 1rem 4rem; }
+    .logo-grid, .voice-grid { grid-template-columns: 1fr; }
+    .brand-logo-display { font-size: 2.5rem; }
+    .colors-grid { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="brand-header">
+    <div class="brand-header-label">Brand Guide</div>
+    <div class="brand-logo-display">Orbe<span>.</span></div>
+    <p class="brand-header-desc">Guia de identidade visual e comunicação da Orbe Educação. Use como referência para qualquer material — digital ou impresso.</p>
+    <div class="brand-header-version">Versão 1.0 · 2025</div>
+  </div>
+
+  <!-- 01. CORES -->
+  <div class="section">
+    <div class="section-label">01</div>
+    <div class="section-title">Paleta de Cores</div>
+    <p class="section-desc">Quatro grupos de cores formam a identidade visual da Orbe. Use o terracota com moderação — ele é o acento, não o fundo.</p>
+    <div class="divider"></div>
+    <div class="colors-grid">
+      <div class="color-card">
+        <div class="color-swatch" style="background:#f5f2eb;border-bottom:1px solid var(--border)"></div>
+        <div class="color-info">
+          <div class="color-name">Areia</div>
+          <div class="color-hex">#F5F2EB</div>
+          <div class="color-role">Fundo principal do site e materiais</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#edeae2;border-bottom:1px solid var(--border)"></div>
+        <div class="color-info">
+          <div class="color-name">Areia escura</div>
+          <div class="color-hex">#EDEAE2</div>
+          <div class="color-role">Fundo de seções alternadas e cards</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#c84b2f"></div>
+        <div class="color-info">
+          <div class="color-name">Terracota</div>
+          <div class="color-hex">#C84B2F</div>
+          <div class="color-role">Cor de destaque. Botões primários, links, acentos</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#f0ddd8;border-bottom:1px solid var(--border)"></div>
+        <div class="color-info">
+          <div class="color-name">Terracota claro</div>
+          <div class="color-hex">#F0DDD8</div>
+          <div class="color-role">Fundo de badges e elementos leves</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#1a1f2e"></div>
+        <div class="color-info">
+          <div class="color-name">Azul-noite</div>
+          <div class="color-hex">#1A1F2E</div>
+          <div class="color-role">Texto principal, banners de destaque, nav</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#3a4055"></div>
+        <div class="color-info">
+          <div class="color-name">Azul-noite médio</div>
+          <div class="color-hex">#3A4055</div>
+          <div class="color-role">Textos secundários e descrições</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#7a7f96"></div>
+        <div class="color-info">
+          <div class="color-name">Azul-noite suave</div>
+          <div class="color-hex">#7A7F96</div>
+          <div class="color-role">Metadados, labels e textos auxiliares</div>
+        </div>
+      </div>
+      <div class="color-card">
+        <div class="color-swatch" style="background:#fdfcfa;border-bottom:1px solid var(--border)"></div>
+        <div class="color-info">
+          <div class="color-name">Branco quente</div>
+          <div class="color-hex">#FDFCFA</div>
+          <div class="color-role">Fundos de cards e superfícies brancas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 02. TIPOGRAFIA -->
+  <div class="section">
+    <div class="section-label">02</div>
+    <div class="section-title">Tipografia</div>
+    <p class="section-desc">Duas fontes compõem o sistema tipográfico da Orbe. Plus Jakarta Sans para títulos e destaques; DM Sans para textos corridos.</p>
+    <div class="divider"></div>
+
+    <div class="type-block">
+      <div class="type-meta">
+        <span><strong>Fonte</strong> Plus Jakarta Sans</span>
+        <span><strong>Uso</strong> Títulos, logotipo, badges, destaques</span>
+        <span><strong>Origem</strong> Google Fonts</span>
+      </div>
+      <div class="type-sample-display">Desenvolvendo pessoas.<br>Transformando resultados.</div>
+      <div class="type-weights">
+        <div class="type-weight-row">
+          <span class="type-weight-label">800 · ExtraBold</span>
+          <span style="font-family:var(--font-display);font-size:1.5rem;font-weight:800;color:var(--ink)">Aprendizagem Corporativa</span>
+        </div>
+        <div class="type-weight-row">
+          <span class="type-weight-label">700 · Bold</span>
+          <span style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--ink)">Aprendizagem Corporativa</span>
+        </div>
+        <div class="type-weight-row">
+          <span class="type-weight-label">600 · SemiBold</span>
+          <span style="font-family:var(--font-display);font-size:1.5rem;font-weight:600;color:var(--ink)">Aprendizagem Corporativa</span>
+        </div>
+        <div class="type-weight-row">
+          <span class="type-weight-label">500 · Medium</span>
+          <span style="font-family:var(--font-display);font-size:1.5rem;font-weight:500;color:var(--ink)">Aprendizagem Corporativa</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="type-block">
+      <div class="type-meta">
+        <span><strong>Fonte</strong> DM Sans</span>
+        <span><strong>Uso</strong> Parágrafos, botões, navegação, formulários</span>
+        <span><strong>Origem</strong> Google Fonts</span>
+      </div>
+      <div class="type-sample-body">A Orbe desenvolve soluções de aprendizagem corporativa conectadas à realidade do seu negócio. Desde programas de treinamento até experiências digitais que geram impacto real nas equipes.</div>
+      <div class="type-weights">
+        <div class="type-weight-row">
+          <span class="type-weight-label">500 · Medium</span>
+          <span style="font-family:var(--font-body);font-size:1rem;font-weight:500;color:var(--ink)">Texto de interface e botões</span>
+        </div>
+        <div class="type-weight-row">
+          <span class="type-weight-label">400 · Regular</span>
+          <span style="font-family:var(--font-body);font-size:1rem;font-weight:400;color:var(--ink)">Parágrafos e descrições</span>
+        </div>
+        <div class="type-weight-row">
+          <span class="type-weight-label">300 · Light</span>
+          <span style="font-family:var(--font-body);font-size:1rem;font-weight:300;color:var(--ink)">Textos auxiliares e notas</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hierarquia -->
+    <div class="type-block">
+      <div class="type-meta"><span><strong>Hierarquia tipográfica</strong></span></div>
+      <div class="type-hierarchy">
+        <div class="type-hier-row">
+          <span class="type-hier-label">H1 · 4rem</span>
+          <span style="font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--ink);letter-spacing:-0.025em">Título principal</span>
+        </div>
+        <div class="type-hier-row">
+          <span class="type-hier-label">H2 · 2.6rem</span>
+          <span style="font-family:var(--font-display);font-size:1.6rem;font-weight:800;color:var(--ink);letter-spacing:-0.02em">Título de seção</span>
+        </div>
+        <div class="type-hier-row">
+          <span class="type-hier-label">H3 · 1.1rem</span>
+          <span style="font-family:var(--font-display);font-size:1.1rem;font-weight:700;color:var(--ink)">Título de card</span>
+        </div>
+        <div class="type-hier-row">
+          <span class="type-hier-label">Body · 1rem</span>
+          <span style="font-family:var(--font-body);font-size:1rem;color:var(--ink-soft)">Texto corrido e descrições</span>
+        </div>
+        <div class="type-hier-row">
+          <span class="type-hier-label">Small · 0.8rem</span>
+          <span style="font-family:var(--font-body);font-size:0.8rem;color:var(--ink-muted)">Labels, metadados e notas</span>
+        </div>
+        <div class="type-hier-row">
+          <span class="type-hier-label">Eyebrow</span>
+          <span style="font-family:var(--font-body);font-size:0.72rem;font-weight:600;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent)">CATEGORIA / RÓTULO</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 03. LOGOTIPO -->
+  <div class="section">
+    <div class="section-label">03</div>
+    <div class="section-title">Logotipo</div>
+    <p class="section-desc">O logotipo da Orbe é tipográfico — a palavra "Orbe" em Plus Jakarta Sans ExtraBold com o ponto final na cor terracota. A simplicidade é intencional.</p>
+    <div class="divider"></div>
+    <div class="logo-grid">
+      <div class="logo-card" style="background:var(--bg);">
+        <div class="logo-card-label">Versão principal — fundo claro</div>
+        <div class="logo-mark" style="font-size:3rem;color:var(--ink)">Orbe<span style="color:var(--accent)">.</span></div>
+      </div>
+      <div class="logo-card" style="background:var(--ink);">
+        <div class="logo-card-label" style="color:rgba(255,255,255,0.35)">Versão invertida — fundo escuro</div>
+        <div class="logo-mark" style="font-size:3rem;color:var(--white)">Orbe<span style="color:var(--accent)">.</span></div>
+      </div>
+      <div class="logo-card" style="background:var(--white);">
+        <div class="logo-card-label">Tamanho mínimo</div>
+        <div style="display:flex;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;">
+          <div>
+            <div class="logo-mark" style="font-size:1.2rem;color:var(--ink)">Orbe<span style="color:var(--accent)">.</span></div>
+            <div style="font-size:0.65rem;color:var(--ink-muted);margin-top:0.3rem">Mínimo web</div>
+          </div>
+          <div>
+            <div class="logo-mark" style="font-size:1.8rem;color:var(--ink)">Orbe<span style="color:var(--accent)">.</span></div>
+            <div style="font-size:0.65rem;color:var(--ink-muted);margin-top:0.3rem">Recomendado</div>
+          </div>
+        </div>
+      </div>
+      <div class="logo-card" style="background:var(--bg-card);">
+        <div class="logo-card-label">O que não fazer</div>
+        <div style="display:flex;flex-direction:column;gap:0.75rem;">
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <div class="logo-mark" style="font-size:1.4rem;color:var(--accent)">Orbe<span style="color:var(--ink)">.</span></div>
+            <span style="font-size:0.75rem;color:#e34935">Não inverter as cores</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <div class="logo-mark" style="font-size:1.4rem;color:var(--ink);font-weight:400">Orbe<span style="color:var(--accent)">.</span></div>
+            <span style="font-size:0.75rem;color:#e34935">Não usar peso diferente</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <div class="logo-mark" style="font-size:1.4rem;color:var(--ink);letter-spacing:0.15em">Orbe<span style="color:var(--accent)">.</span></div>
+            <span style="font-size:0.75rem;color:#e34935">Não espaçar letras</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 04. BOTÕES -->
+  <div class="section">
+    <div class="section-label">04</div>
+    <div class="section-title">Botões</div>
+    <p class="section-desc">Botões sempre em pill (border-radius: 100px), sem setas decorativas. Use o primário para a ação principal de cada seção.</p>
+    <div class="divider"></div>
+    <div style="background:var(--white);border-radius:16px;padding:2rem;border:1px solid var(--border);margin-bottom:1rem;">
+      <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-muted);margin-bottom:1.25rem">Fundo claro</div>
+      <div class="buttons-row">
+        <button class="btn-primary">Solicitar proposta</button>
+        <button class="btn-secondary">Fale com a gente</button>
+        <button class="btn-dark">Conheça as soluções</button>
+      </div>
+    </div>
+    <div class="btn-demo-dark">
+      <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.3);margin-bottom:1rem;width:100%">Fundo escuro</div>
+      <button class="btn-primary">Solicitar proposta</button>
+      <button class="btn-ghost">Fale com a gente</button>
+    </div>
+  </div>
+
+  <!-- 05. BADGES -->
+  <div class="section">
+    <div class="section-label">05</div>
+    <div class="section-title">Badges e Etiquetas</div>
+    <p class="section-desc">Usados para categorizar soluções, sinalizar destaques e indicar status. Sempre em caixa alta, letra-espaçamento generoso.</p>
+    <div class="divider"></div>
+    <div style="background:var(--white);border-radius:16px;padding:2rem;border:1px solid var(--border);margin-bottom:1rem;">
+      <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-muted);margin-bottom:1.25rem">Fundo claro</div>
+      <div class="badges-row">
+        <span class="badge badge-accent">Liderança</span>
+        <span class="badge badge-accent">Comunicação</span>
+        <span class="badge badge-accent">Bem-estar</span>
+        <span class="badge badge-accent badge-live">Em destaque</span>
+        <span class="badge badge-accent">E-book</span>
+      </div>
+    </div>
+    <div class="btn-demo-dark">
+      <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.3);margin-bottom:1rem;width:100%">Fundo escuro</div>
+      <div class="badges-row">
+        <span class="badge badge-dark">Em destaque</span>
+        <span class="badge badge-dark badge-live">Ao vivo</span>
+        <span class="badge badge-dark">Sob medida</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 06. TOM DE VOZ -->
+  <div class="section">
+    <div class="section-label">06</div>
+    <div class="section-title">Tom de Voz</div>
+    <p class="section-desc">A Orbe fala com clareza, sem jargões excessivos. É consultiva, humana e direta — nunca genérica ou inflada.</p>
+    <div class="divider"></div>
+    <div class="voice-grid">
+      <div>
+        <div class="voice-card do">
+          <div class="voice-card-label">Escreva assim</div>
+          <div class="voice-item">"A fiscalização já está em vigor. Sua empresa precisa estar adequada."</div>
+          <div class="voice-item">"Desenvolvemos programas sob medida para o momento da sua organização."</div>
+          <div class="voice-item">"Começamos entendendo o seu contexto."</div>
+          <div class="voice-item">"Qual é o desafio de aprendizagem da sua empresa?"</div>
+        </div>
+      </div>
+      <div>
+        <div class="voice-card dont">
+          <div class="voice-card-label">Evite assim</div>
+          <div class="voice-item">"A fiscalização vai entrar em vigor em breve." — urgência no futuro</div>
+          <div class="voice-item">"Atendemos mais de 50 empresas!" — métricas não comprovadas</div>
+          <div class="voice-item">"Somos referência no mercado." — sem evidência</div>
+          <div class="voice-item">"Treinamentos para todos os perfis!" — genérico demais</div>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:1.5rem;background:var(--white);border-radius:16px;padding:1.75rem;border:1px solid var(--border);">
+      <div style="font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--ink-muted);margin-bottom:1rem">Princípios de comunicação</div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;">
+        <div>
+          <div style="font-family:var(--font-display);font-size:0.9rem;font-weight:700;color:var(--ink);margin-bottom:0.3rem">Humana</div>
+          <div style="font-size:0.825rem;color:var(--ink-soft);line-height:1.6">Fala com pessoas, não com cargos. Valoriza quem aprende.</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:0.9rem;font-weight:700;color:var(--ink);margin-bottom:0.3rem">Estratégica</div>
+          <div style="font-size:0.825rem;color:var(--ink-soft);line-height:1.6">Conecta aprendizagem ao negócio. Sem floreios.</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:0.9rem;font-weight:700;color:var(--ink);margin-bottom:0.3rem">Honesta</div>
+          <div style="font-size:0.825rem;color:var(--ink-soft);line-height:1.6">Sem métricas fabricadas. Sem promessas exageradas.</div>
+        </div>
+        <div>
+          <div style="font-family:var(--font-display);font-size:0.9rem;font-weight:700;color:var(--ink);margin-bottom:0.3rem">Direta</div>
+          <div style="font-size:0.825rem;color:var(--ink-soft);line-height:1.6">Frases curtas. Urgência no presente, nunca no futuro.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="brand-footer">
+    <p><strong>Orbe Educação</strong> — Brand Guide v1.0 · 2025</p>
+    <p style="margin-top:0.4rem;">Documento interno. Atualize sempre que a identidade evoluir.</p>
+  </div>
+
+</div>
+</body>
+</html>
