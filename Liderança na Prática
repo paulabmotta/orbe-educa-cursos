@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liderança na Prática | Orbe Educação</title>
+<style>
+  :root {
+    --creme: #F5F0E8;
+    --terracota: #C94F2C;
+    --terracota-escuro: #A83E20;
+    --navy: #1B2A4A;
+    --navy-suave: #2C3E5E;
+    --cinza-texto: #4A4A45;
+    --borda: #E0D8C8;
+    --branco: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--creme);
+    color: var(--navy);
+    line-height: 1.6;
+  }
+
+  @font-face {
+    font-family: 'Plus Jakarta Sans';
+    src: local('Plus Jakarta Sans');
+  }
+
+  header.topo {
+    background: var(--navy);
+    color: var(--creme);
+    padding: 28px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .marca {
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.02em;
+  }
+  .marca span { color: var(--terracota); }
+
+  .topo-sub {
+    font-size: 13px;
+    opacity: 0.75;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  main { max-width: 980px; margin: 0 auto; padding: 48px 24px 80px; }
+
+  .aviso-amostra {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-left: 4px solid var(--terracota);
+    border-radius: 6px;
+    padding: 16px 20px;
+    font-size: 14px;
+    color: var(--cinza-texto);
+    margin-bottom: 40px;
+  }
+  .aviso-amostra strong { color: var(--navy); }
+
+  .hero-curso h1 {
+    font-size: 34px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 12px;
+  }
+  .hero-curso p.subtitulo {
+    font-size: 17px;
+    color: var(--cinza-texto);
+    max-width: 640px;
+    margin-bottom: 32px;
+  }
+
+  .grade-modulos {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 56px;
+  }
+
+  .card-modulo {
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 18px 16px;
+    cursor: default;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+    position: relative;
+  }
+  .card-modulo.ativo {
+    cursor: pointer;
+    border-color: var(--terracota);
+  }
+  .card-modulo.ativo:hover { transform: translateY(-2px); }
+  .card-modulo.bloqueado { opacity: 0.5; }
+
+  .card-num {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--terracota);
+    margin-bottom: 6px;
+  }
+  .card-modulo.bloqueado .card-num { color: var(--cinza-texto); }
+
+  .card-titulo { font-size: 14px; font-weight: 600; color: var(--navy); }
+
+  .card-check {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--terracota);
+    color: var(--branco);
+    font-size: 11px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+  .card-check.visivel { display: flex; }
+
+  section.modulo {
+    display: none;
+    background: var(--branco);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 40px;
+    margin-bottom: 24px;
+  }
+  section.modulo.visivel { display: block; }
+
+  .modulo-eyebrow {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--terracota);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 8px;
+  }
+
+  .modulo h2 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    margin-bottom: 24px;
+    color: var(--navy);
+  }
+
+  .modulo h3 {
+    font-size: 17px;
+    font-weight: 700;
+    margin: 28px 0 10px;
+    color: var(--navy);
+  }
+
+  .modulo p { font-size: 15px; color: var(--cinza-texto); margin-bottom: 12px; }
+
+  .modulo-midia {
+    margin: 24px 0 8px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--borda);
+    background: var(--navy);
+  }
+  .modulo-midia .video-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+  }
+  .modulo-midia iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+  .modulo-midia .midia-placeholder {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--creme);
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-suave) 100%);
+  }
+  .midia-placeholder .icone-play {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--terracota);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .midia-placeholder span.rotulo {
+    font-size: 13px;
+    opacity: 0.75;
+  }
+  figcaption.legenda-midia {
+    font-size: 12px;
+    color: var(--branco);
+    background: var(--navy);
+    padding: 8px 14px;
+    opacity: 0.8;
+  }
+
+  .midia-gif {
+    width: 100%;
+    display: block;
+  }
+
+  .sequencia-motion {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 24px 0;
+  }
+  .passo-motion {
+    background: var(--creme);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 18px 16px;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  .passo-motion.revelado {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .passo-motion .passo-rotulo {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--terracota);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 6px;
+  }
+  .passo-motion .passo-texto {
+    font-size: 14px;
+    color: var(--navy);
+    font-weight: 600;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .passo-motion { transition: none; opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 720px) {
+    .sequencia-motion { grid-template-columns: 1fr; }
+  }
+
+  .caixa-cenario {
+    background: var(--creme);
+    border-left: 3px solid var(--terracota);
+    border-radius: 4px;
+    padding: 16px 20px;
+    margin: 20px 0;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--navy-suave);
+  }
+
+  .lista-pratica {
+    list-style: none;
+    margin: 12px 0;
+  }
+  .lista-pratica li {
+    padding: 10px 0 10px 28px;
+    position: relative;
+    font-size: 15px;
+    color: var(--cinza-texto);
+    border-bottom: 1px solid var(--borda);
+  }
+  .lista-pratica li:last-child { border-bottom: none; }
+  .lista-pratica li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 17px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--terracota);
+  }
+
+  .bloco-reflexao {
+    margin-top: 32px;
+    padding: 24px;
+    background: var(--creme);
+    border-radius: 8px;
+  }
+  .bloco-reflexao label {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 10px;
+  }
+  .bloco-reflexao textarea {
+    width: 100%;
+    min-height: 90px;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    resize: vertical;
+    background: var(--branco);
+  }
+  .bloco-reflexao textarea:focus {
+    outline: none;
+    border-color: var(--terracota);
+  }
+  .bloco-autocheck {
+    margin-top: 24px;
+    padding: 24px;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+  }
+  .bloco-autocheck h3 { margin-top: 0; }
+  .item-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 14px;
+    color: var(--cinza-texto);
+    cursor: pointer;
+  }
+  .item-check input { margin-top: 3px; accent-color: var(--terracota); cursor: pointer; }
+
+  .nav-modulo {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1px solid var(--borda);
+  }
+
+  button.botao {
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 24px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+  }
+  button.botao:hover { opacity: 0.85; }
+  button.botao:disabled { opacity: 0.3; cursor: default; }
+
+  .botao-primario { background: var(--terracota); color: var(--branco); }
+  .botao-secundario { background: transparent; color: var(--navy); border: 1px solid var(--borda); }
+
+  .rodape-progresso {
+    text-align: center;
+    font-size: 13px;
+    color: var(--cinza-texto);
+    margin-top: 12px;
+  }
+
+  @media (max-width: 720px) {
+    .grade-modulos { grid-template-columns: repeat(2, 1fr); }
+    .modulo { padding: 24px; }
+    header.topo { padding: 20px; flex-direction: column; gap: 6px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topo">
+  <div class="marca">Orbe<span>.</span></div>
+  <div class="topo-sub">Liderança na Prática</div>
+</header>
+
+<main>
+  <div class="aviso-amostra">
+    <strong>Rascunho completo, pendente revisão.</strong> Os 8 módulos estão montados no formato validado. Vídeos e gifs marcados como espaço reservado até você definir os ativos reais.
+  </div>
+
+  <div class="hero-curso">
+    <h1>Liderança na Prática</h1>
+    <p class="subtitulo">Ferramentas práticas para quem lidera pessoas no dia a dia. Sem teoria genérica, direto para aplicar na sua rotina de gestão.</p>
+  </div>
+
+  <div class="grade-modulos" id="gradeModulos">
+    <!-- gerado via JS -->
+  </div>
+
+  <!-- MÓDULO 1 -->
+  <section class="modulo" id="modulo-1">
+    <div class="modulo-eyebrow">Módulo 1 de 8</div>
+    <h2>A primeira virada de chave</h2>
+
+    <p>Você foi promovido porque era bom no que fazia. Agora seu trabalho mudou de natureza: não é mais sobre executar, é sobre fazer outras pessoas executarem bem. Essa virada é onde a maioria dos novos gestores tropeça.</p>
+
+    <figure class="modulo-midia">
+      <div class="video-wrap">
+        <!-- Substituir pelo vídeo real: troque o src do iframe abaixo -->
+        <div class="midia-placeholder">
+          <div class="icone-play">▶</div>
+          <span class="rotulo">Espaço reservado para vídeo do módulo</span>
+        </div>
+        <!-- <iframe src="https://www.youtube.com/embed/SEU_VIDEO_AQUI" allowfullscreen></iframe> -->
+      </div>
+      <figcaption class="legenda-midia">Vídeo: introdução à virada de chave (4–6 min)</figcaption>
+    </figure>
+
+    <div class="caixa-cenario">
+      "Eu resolvia tudo sozinho em uma hora. Agora explico a mesma coisa três vezes e ainda fico esperando." Esse é um relato comum de quem assume a gestão sem preparo.
+    </div>
+
+    <h3>O que muda de fato</h3>
+    <ul class="lista-pratica">
+      <li>Seu resultado passa a depender do resultado dos outros, não do seu esforço individual.</li>
+      <li>Tempo gasto "ensinando" não é tempo perdido, é o novo trabalho.</li>
+      <li>Decisões técnicas dão lugar a decisões sobre pessoas, prioridade e conflito.</li>
+      <li>Ser querido deixa de ser o objetivo. Ser respeitado e claro, sim.</li>
+    </ul>
+
+    <h3>O erro mais comum</h3>
+    <p>Continuar sendo o "melhor técnico da equipe" em vez de virar o gestor da equipe. Isso aparece quando o gestor assume tarefas de volta em vez de desenvolver quem deveria fazê-las, ou quando evita dar direção clara por medo de parecer autoritário.</p>
+
+    <h3>Prática para esta semana</h3>
+    <p>Escolha uma tarefa que você normalmente resolveria sozinho. Delegue com instrução clara e prazo definido, mesmo sabendo que vai levar mais tempo do que fazer você mesmo. Anote o que aconteceu.</p>
+
+    <div class="bloco-reflexao">
+      <label for="reflexao1">Onde você ainda está agindo como técnico em vez de gestor?</label>
+      <textarea id="reflexao1" placeholder="Escreva sua resposta aqui."></textarea>
+    </div>
+
+    <div class="bloco-autocheck">
+      <h3>Autoavaliação</h3>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(1)"> Entendo a diferença entre executar bem e gerir bem.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(1)"> Identifiquei uma tarefa que devo parar de resolver sozinho.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(1)"> Sei o que vou delegar esta semana e com que prazo.</label>
+    </div>
+
+    <div class="nav-modulo">
+      <button class="botao botao-secundario" disabled>Anterior</button>
+      <button class="botao botao-primario" onclick="mostrarModulo(2)">Próximo módulo →</button>
+    </div>
+  </section>
+
+  <!-- MÓDULO 2 -->
+  <section class="modulo" id="modulo-2">
+    <div class="modulo-eyebrow">Módulo 2 de 8</div>
+    <h2>Feedback que funciona</h2>
+
+    <p>Feedback vago não muda comportamento. "Precisa melhorar a comunicação" não diz nada de acionável. Feedback bom é específico, ligado a um fato observável, e vem com um próximo passo claro.</p>
+
+    <div class="caixa-cenario">
+      "Falei pra ele melhorar a postura em reunião umas três vezes. Nada mudou." O problema não é a repetição, é a falta de especificidade.
+    </div>
+
+    <h3>A estrutura de um feedback específico</h3>
+
+    <div class="sequencia-motion" id="sequenciaMotion">
+      <div class="passo-motion" data-passo="1">
+        <div class="passo-rotulo">01 · Fato</div>
+        <div class="passo-texto">O que aconteceu, sem interpretação.</div>
+      </div>
+      <div class="passo-motion" data-passo="2">
+        <div class="passo-rotulo">02 · Impacto</div>
+        <div class="passo-texto">O efeito real que isso gerou.</div>
+      </div>
+      <div class="passo-motion" data-passo="3">
+        <div class="passo-rotulo">03 · Próximo passo</div>
+        <div class="passo-texto">O que fazer diferente da próxima vez.</div>
+      </div>
+    </div>
+
+    <ul class="lista-pratica">
+      <li><strong>Fato:</strong> "Na reunião de terça, você interrompeu o cliente três vezes."</li>
+      <li><strong>Impacto:</strong> "Isso passou a impressão de que não estávamos ouvindo."</li>
+      <li><strong>Próximo passo:</strong> "Na próxima, deixe o cliente terminar antes de responder."</li>
+    </ul>
+
+    <h3>Dois erros opostos</h3>
+    <p><strong>Genérico demais:</strong> "Você precisa ser mais proativo." Ninguém sabe o que fazer com isso.</p>
+    <p><strong>Adiado demais:</strong> guardar meses de irritação para o feedback anual. Nessa hora, já não é mais feedback, é acerto de contas.</p>
+
+    <figure class="modulo-midia">
+      <div class="video-wrap">
+        <!-- Substituir pela imagem/gif real: troque para <img class="midia-gif" src="SEU_GIF_AQUI.gif"> dentro do video-wrap, e remova este placeholder -->
+        <div class="midia-placeholder">
+          <div class="icone-play">GIF</div>
+          <span class="rotulo">Espaço reservado para gif/ilustração leve</span>
+        </div>
+      </div>
+      <figcaption class="legenda-midia">Ilustração: antes e depois de um feedback específico</figcaption>
+    </figure>
+
+    <h3>Prática para esta semana</h3>
+    <p>Dê um feedback específico e no fato, dentro de 48h de algo que você observou. Use a estrutura fato → impacto → próximo passo, mesmo que pareça mais direto do que você está acostumado.</p>
+
+    <div class="bloco-reflexao">
+      <label for="reflexao2">Qual feedback você tem adiado dar? O que te impede?</label>
+      <textarea id="reflexao2" placeholder="Escreva sua resposta aqui."></textarea>
+    </div>
+
+    <div class="bloco-autocheck">
+      <h3>Autoavaliação</h3>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(2)"> Sei diferenciar feedback específico de feedback genérico.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(2)"> Tenho um feedback pendente identificado para dar esta semana.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(2)"> Consigo aplicar a estrutura fato → impacto → próximo passo.</label>
+    </div>
+
+    <div class="nav-modulo">
+      <button class="botao botao-secundario" onclick="mostrarModulo(1)">← Anterior</button>
+      <button class="botao botao-primario" onclick="mostrarModulo(3)">Próximo módulo →</button>
+    </div>
+  </section>
+
+  <!-- MÓDULO 3 -->
+  <section class="modulo" id="modulo-3">
+    <div class="modulo-eyebrow">Módulo 3 de 8</div>
+    <h2>Delegar sem perder controle</h2>
+
+    <p>Delegar mal tem dois extremos: microgerenciar (você continua fazendo o trabalho, só que através de outra pessoa) ou abandonar (você entrega e some, torcendo pra dar certo). Nenhum dos dois funciona. Delegar bem é um meio-termo com estrutura.</p>
+
+    <figure class="modulo-midia">
+      <div class="video-wrap">
+        <div class="midia-placeholder">
+          <div class="icone-play">▶</div>
+          <span class="rotulo">Espaço reservado para vídeo do módulo</span>
+        </div>
+      </div>
+      <figcaption class="legenda-midia">Vídeo: os quatro níveis de delegação</figcaption>
+    </figure>
+
+    <div class="caixa-cenario">
+      "Eu expliquei tudo, mas fico checando de hora em hora porque não confio que vai sair certo." Delegação sem clareza de acompanhamento vira microgerência disfarçada.
+    </div>
+
+    <h3>Os quatro elementos de uma delegação clara</h3>
+    <ul class="lista-pratica">
+      <li><strong>Resultado esperado:</strong> o que "pronto" significa, não os passos exatos.</li>
+      <li><strong>Prazo:</strong> data e hora, não "quando puder".</li>
+      <li><strong>Nível de autonomia:</strong> a pessoa decide sozinha, decide e avisa, ou pergunta antes de agir?</li>
+      <li><strong>Ponto de checagem:</strong> um check-in combinado, não uma cobrança de surpresa.</li>
+    </ul>
+
+    <h3>O que não delegar (ainda)</h3>
+    <p>Decisões que exigem contexto que só você tem, ou tarefas que a pessoa nunca fez sem antes calibrar expectativa junto. Delegar não é largar, é transferir com estrutura suficiente pra pessoa ter chance real de acertar.</p>
+
+    <h3>Prática para esta semana</h3>
+    <p>Escolha uma delegação em andamento (ou nova) e defina os quatro elementos acima antes de conversar com a pessoa. Note se isso muda o quanto você sente necessidade de checar o trabalho no meio do caminho.</p>
+
+    <div class="bloco-reflexao">
+      <label for="reflexao3">Em que situação você delega e depois microgerencia mesmo assim?</label>
+      <textarea id="reflexao3" placeholder="Escreva sua resposta aqui."></textarea>
+    </div>
+
+    <div class="bloco-autocheck">
+      <h3>Autoavaliação</h3>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(3)"> Consigo definir resultado esperado sem ditar o passo a passo.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(3)"> Defino o nível de autonomia antes de delegar, não depois.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(3)"> Tenho um ponto de checagem combinado para minha próxima delegação.</label>
+    </div>
+
+    <div class="nav-modulo">
+      <button class="botao botao-secundario" onclick="mostrarModulo(2)">← Anterior</button>
+      <button class="botao botao-primario" onclick="mostrarModulo(4)">Próximo módulo →</button>
+    </div>
+  </section>
+
+  <!-- MÓDULO 4 -->
+  <section class="modulo" id="modulo-4">
+    <div class="modulo-eyebrow">Módulo 4 de 8</div>
+    <h2>Conversas difíceis</h2>
+
+    <p>Baixo desempenho e conflito entre pessoas da equipe são as duas conversas que gestores mais adiam. Adiar não resolve: deixa o problema crescer e a conversa ficar mais difícil ainda.</p>
+
+    <div class="caixa-cenario">
+      "Fico esperando a pessoa perceber sozinha." Na prática, isso raramente acontece. A conversa direta é o que resolve, não a espera.
+    </div>
+
+    <h3>Estrutura para conversa de baixo desempenho</h3>
+    <ul class="lista-pratica">
+      <li>Nomeie o padrão com exemplos concretos, não uma impressão vaga.</li>
+      <li>Pergunte a versão da pessoa antes de concluir qualquer coisa.</li>
+      <li>Combine um plano com prazo curto de revisão (2 a 4 semanas).</li>
+      <li>Deixe claro o que acontece se não houver mudança.</li>
+    </ul>
+
+    <h3>Estrutura para conflito entre pessoas da equipe</h3>
+    <ul class="lista-pratica">
+      <li>Ouça as duas partes separadamente antes de qualquer reunião conjunta.</li>
+      <li>Foque em comportamento observável, não em personalidade ou intenção presumida.</li>
+      <li>Busque um acordo de convivência prático, não uma reconciliação emocional.</li>
+    </ul>
+
+    <h3>Prática para esta semana</h3>
+    <p>Se existe uma conversa difícil pendente na sua equipe, marque-a esta semana. Prepare os pontos com exemplos concretos antes de entrar na sala.</p>
+
+    <div class="bloco-reflexao">
+      <label for="reflexao4">Qual conversa difícil você está adiando, e há quanto tempo?</label>
+      <textarea id="reflexao4" placeholder="Escreva sua resposta aqui."></textarea>
+    </div>
+
+    <div class="bloco-autocheck">
+      <h3>Autoavaliação</h3>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(4)"> Tenho exemplos concretos prontos para a conversa que estou adiando.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(4)"> Sei diferenciar comportamento observável de intenção presumida.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(4)"> Marquei ou vou marcar essa conversa esta semana.</label>
+    </div>
+
+    <div class="nav-modulo">
+      <button class="botao botao-secundario" onclick="mostrarModulo(3)">← Anterior</button>
+      <button class="botao botao-primario" onclick="mostrarModulo(5)">Próximo módulo →</button>
+    </div>
+  </section>
+
+  <!-- MÓDULO 5 -->
+  <section class="modulo" id="modulo-5">
+    <div class="modulo-eyebrow">Módulo 5 de 8</div>
+    <h2>Motivação sem aumento de salário</h2>
+
+    <p>Quando o orçamento pra aumento é limitado, isso não significa que motivação está fora do seu controle. Só significa que o caminho não passa só por dinheiro.</p>
+
+    <figure class="modulo-midia">
+      <div class="video-wrap">
+        <div class="midia-placeholder">
+          <div class="icone-play">▶</div>
+          <span class="rotulo">Espaço reservado para vídeo do módulo</span>
+        </div>
+      </div>
+      <figcaption class="legenda-midia">Vídeo: o que realmente motiva, além do salário</figcaption>
+    </figure>
+
+    <h3>Três alavancas que você já controla</h3>
+    <ul class="lista-pratica">
+      <li><strong>Autonomia:</strong> deixar a pessoa decidir como fazer, não só o que fazer.</li>
+      <li><strong>Reconhecimento específico:</strong> dizer exatamente o que foi bem feito, na hora, não só na avaliação anual.</li>
+      <li><strong>Propósito claro:</strong> conectar a tarefa ao motivo dela existir, não só passar instrução.</li>
+    </ul>
+
+    <h3>O erro comum</h3>
+    <p>Tratar todo mundo igual. O que motiva uma pessoa pode ser irrelevante pra outra: alguns querem visibilidade, outros querem tranquilidade, outros querem aprender algo novo. Motivação genérica motiva pouca gente.</p>
+
+    <h3>Prática para esta semana</h3>
+    <p>Pergunte a duas pessoas da sua equipe, individualmente: "o que faz você sentir que seu trabalho importa aqui?" Anote as respostas: provavelmente vão ser diferentes entre si.</p>
+
+    <div class="bloco-reflexao">
+      <label for="reflexao5">O que você sabe (ou não sabe) sobre o que motiva cada pessoa da sua equipe?</label>
+      <textarea id="reflexao5" placeholder="Escreva sua resposta aqui."></textarea>
+    </div>
+
+    <div class="bloco-autocheck">
+      <h3>Autoavaliação</h3>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(5)"> Sei nomear o que motiva pelo menos duas pessoas da minha equipe.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(5)"> Reconheço bons resultados na hora, não só depois.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(5)"> Consigo conectar tarefas do dia a dia a um propósito maior.</label>
+    </div>
+
+    <div class="nav-modulo">
+      <button class="botao botao-secundario" onclick="mostrarModulo(4)">← Anterior</button>
+      <button class="botao botao-primario" onclick="mostrarModulo(6)">Próximo módulo →</button>
+    </div>
+  </section>
+
+  <!-- MÓDULO 6 -->
+  <section class="modulo" id="modulo-6">
+    <div class="modulo-eyebrow">Módulo 6 de 8</div>
+    <h2>Reuniões de equipe que geram resultado</h2>
+
+    <p>Reunião ruim não é sobre duração, é sobre falta de propósito. Uma reunião de 15 minutos com pauta clara vale mais que uma de 1 hora sem direção.</p>
+
+    <div class="caixa-cenario">
+      "A gente se reúne toda semana, mas sai de lá sem saber o que mudou." Isso é sintoma de reunião sem dono e sem decisão registrada.
+    </div>
+
+    <h3>Antes de marcar, pergunte</h3>
+    <ul class="lista-pratica">
+      <li>Isso precisa ser reunião, ou resolve por mensagem?</li>
+      <li>Qual decisão ou alinhamento essa reunião precisa produzir?</li>
+      <li>Quem realmente precisa estar, e quem só precisa saber do resultado depois?</li>
+    </ul>
+
+    <h3>Estrutura mínima de uma reunião de equipe</h3>
+    <ul class="lista-pratica">
+      <li>Pauta enviada com antecedência, ainda que curta.</li>
+      <li>Um dono por assunto, não uma bagunça de vozes.</li>
+      <li>Decisões e responsáveis registrados ao final, mesmo que informalmente.</li>
+    </ul>
+
+    <h3>Prática para esta semana</h3>
+    <p>Antes da próxima reunião de equipe, escreva a pauta em três linhas e envie com antecedência. Ao final, registre decisões e responsáveis em uma mensagem de resumo.</p>
+
+    <div class="bloco-reflexao">
+      <label for="reflexao6">Qual reunião recorrente da sua equipe menos justifica o tempo que ocupa?</label>
+      <textarea id="reflexao6" placeholder="Escreva sua resposta aqui."></textarea>
+    </div>
+
+    <div class="bloco-autocheck">
+      <h3>Autoavaliação</h3>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(6)"> Consigo listar o propósito de cada reunião fixa da minha equipe.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(6)"> Envio pauta com antecedência, mesmo que curta.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(6)"> Registro decisões e responsáveis ao final das reuniões.</label>
+    </div>
+
+    <div class="nav-modulo">
+      <button class="botao botao-secundario" onclick="mostrarModulo(5)">← Anterior</button>
+      <button class="botao botao-primario" onclick="mostrarModulo(7)">Próximo módulo →</button>
+    </div>
+  </section>
+
+  <!-- MÓDULO 7 -->
+  <section class="modulo" id="modulo-7">
+    <div class="modulo-eyebrow">Módulo 7 de 8</div>
+    <h2>Prioridades e tempo</h2>
+
+    <p>É comum um gestor virar o funcionário mais ocupado da empresa, apagando incêndio o dia todo e sem tempo pra pensar em equipe. O problema geralmente não é falta de tempo, é falta de filtro do que realmente precisa da sua atenção.</p>
+
+    <h3>O teste de três perguntas antes de assumir algo</h3>
+    <ul class="lista-pratica">
+      <li>Isso só eu posso decidir, ou posso delegar com contexto suficiente?</li>
+      <li>Isso é urgente de verdade, ou só parece urgente porque chegou agora?</li>
+      <li>Se eu não fizer isso hoje, o que realmente acontece?</li>
+    </ul>
+
+    <h3>Onde o tempo de gestor deveria ir</h3>
+    <p>Desenvolvimento de pessoas, decisões que só você pode tomar, e pensar à frente. Não em executar tarefas operacionais que a equipe já consegue fazer. Se sua agenda não tem esses três blocos, algo está sendo priorizado errado.</p>
+
+    <h3>Prática para esta semana</h3>
+    <p>Olhe sua agenda dos últimos 5 dias. Marque quanto tempo foi gasto em execução operacional versus gestão de pessoas e decisão. Não precisa mudar nada ainda, só observe o padrão.</p>
+
+    <div class="bloco-reflexao">
+      <label for="reflexao7">O que ocupou mais tempo na sua semana: gerir pessoas ou apagar incêndio operacional?</label>
+      <textarea id="reflexao7" placeholder="Escreva sua resposta aqui."></textarea>
+    </div>
+
+    <div class="bloco-autocheck">
+      <h3>Autoavaliação</h3>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(7)"> Aplico o teste de três perguntas antes de assumir uma tarefa.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(7)"> Minha agenda reserva tempo real para gestão de pessoas.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(7)"> Consigo distinguir urgência real de urgência aparente.</label>
+    </div>
+
+    <div class="nav-modulo">
+      <button class="botao botao-secundario" onclick="mostrarModulo(6)">← Anterior</button>
+      <button class="botao botao-primario" onclick="mostrarModulo(8)">Próximo módulo →</button>
+    </div>
+  </section>
+
+  <!-- MÓDULO 8 -->
+  <section class="modulo" id="modulo-8">
+    <div class="modulo-eyebrow">Módulo 8 de 8</div>
+    <h2>Construindo uma cultura de time</h2>
+
+    <p>Cultura não é o quadro de valores na parede. É o que a equipe entende, sem precisar perguntar, sobre o que é aceitável, o que é valorizado e como as coisas funcionam por aqui. O gestor é a principal fonte dessa cultura no dia a dia, não em discurso.</p>
+
+    <figure class="modulo-midia">
+      <div class="video-wrap">
+        <div class="midia-placeholder">
+          <div class="icone-play">▶</div>
+          <span class="rotulo">Espaço reservado para vídeo do módulo</span>
+        </div>
+      </div>
+      <figcaption class="legenda-midia">Vídeo de fechamento: o que fica depois do curso</figcaption>
+    </figure>
+
+    <div class="caixa-cenario">
+      "A gente diz que valoriza transparência, mas ninguém fala o que pensa em reunião." Cultura real é o que se pratica, não o que se declara.
+    </div>
+
+    <h3>O que realmente constrói cultura</h3>
+    <ul class="lista-pratica">
+      <li>O que o gestor tolera repetidamente vira padrão aceito, mesmo sem intenção.</li>
+      <li>O que o gestor reconhece publicamente, vira o que a equipe passa a valorizar.</li>
+      <li>Como o gestor reage a erro, define se a equipe esconde problema ou traz cedo.</li>
+    </ul>
+
+    <h3>Prática de fechamento</h3>
+    <p>Revise os sete módulos anteriores e escolha uma prática de cada um para manter nas próximas quatro semanas. Não tente aplicar tudo de uma vez: liderança muda por repetição, não por intensidade.</p>
+
+    <div class="bloco-reflexao">
+      <label for="reflexao8">Das práticas do curso, quais três você vai realmente manter depois de hoje?</label>
+      <textarea id="reflexao8" placeholder="Escreva sua resposta aqui."></textarea>
+    </div>
+
+    <div class="bloco-autocheck">
+      <h3>Autoavaliação</h3>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(8)"> Identifico o que tolero hoje que não deveria virar padrão.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(8)"> Reconheço publicamente o que quero que a equipe valorize.</label>
+      <label class="item-check"><input type="checkbox" onchange="atualizarProgresso(8)"> Tenho três práticas concretas do curso para manter.</label>
+    </div>
+
+    <div class="nav-modulo">
+      <button class="botao botao-secundario" onclick="mostrarModulo(7)">← Anterior</button>
+      <button class="botao botao-primario" disabled>Curso concluído</button>
+    </div>
+  </section>
+
+  <div class="rodape-progresso" id="rodapeProgresso"></div>
+</main>
+
+<script>
+  const modulos = [
+    { id: 1, titulo: "A primeira virada de chave", ativo: true },
+    { id: 2, titulo: "Feedback que funciona", ativo: true },
+    { id: 3, titulo: "Delegar sem perder controle", ativo: true },
+    { id: 4, titulo: "Conversas difíceis", ativo: true },
+    { id: 5, titulo: "Motivação sem aumento", ativo: true },
+    { id: 6, titulo: "Reuniões que geram resultado", ativo: true },
+    { id: 7, titulo: "Prioridades e tempo", ativo: true },
+    { id: 8, titulo: "Cultura de time", ativo: true },
+  ];
+
+  let progresso = {}; // sessão apenas, sem persistência
+
+  function renderizarGrade() {
+    const grade = document.getElementById('gradeModulos');
+    grade.innerHTML = modulos.map(m => `
+      <div class="card-modulo ${m.ativo ? 'ativo' : 'bloqueado'}" ${m.ativo ? `onclick="mostrarModulo(${m.id})"` : ''}>
+        <div class="card-check" id="check-card-${m.id}">✓</div>
+        <div class="card-num">Módulo ${String(m.id).padStart(2, '0')}</div>
+        <div class="card-titulo">${m.titulo}${m.ativo ? '' : ' (em breve)'}</div>
+      </div>
+    `).join('');
+  }
+
+  function mostrarModulo(id) {
+    document.querySelectorAll('section.modulo').forEach(s => s.classList.remove('visivel'));
+    const alvo = document.getElementById('modulo-' + id);
+    if (alvo) {
+      alvo.classList.add('visivel');
+      alvo.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (id === 2) dispararSequenciaMotion();
+  }
+
+  function dispararSequenciaMotion() {
+    const passos = document.querySelectorAll('#sequenciaMotion .passo-motion');
+    passos.forEach((el, i) => {
+      el.classList.remove('revelado');
+      setTimeout(() => el.classList.add('revelado'), 150 + i * 200);
+    });
+  }
+
+  function atualizarProgresso(moduloId) {
+    const checks = document.querySelectorAll('#modulo-' + moduloId + ' .item-check input');
+    const marcados = Array.from(checks).filter(c => c.checked).length;
+    progresso[moduloId] = marcados === checks.length;
+    document.getElementById('check-card-' + moduloId).classList.toggle('visivel', progresso[moduloId]);
+    atualizarRodape();
+  }
+
+  function atualizarRodape() {
+    const concluidos = Object.values(progresso).filter(Boolean).length;
+    document.getElementById('rodapeProgresso').textContent =
+      `${concluidos} de 8 módulos concluídos nesta sessão`;
+  }
+
+  renderizarGrade();
+  mostrarModulo(1);
+  atualizarRodape();
+</script>
+
+</body>
+</html>
